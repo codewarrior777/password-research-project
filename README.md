@@ -150,6 +150,31 @@ This tool is for educational and research purposes only. The authors are not res
 ---
 *For educational use in cybersecurity courses*
 
+## Findings
+
+Results from the full experiment (797 passwords, 27-word dictionary):
+
+| Metric | Value |
+|---|---|
+| Passwords tested | 797 |
+| Cracked | 22 |
+| Success rate | 2.76% |
+| Attack time | < 1 s |
+| Cracked password types | numeric sequences, dictionary words, keyboard patterns, word+number |
+
+All cracked passwords were weak or common. Complexity and length are the
+two factors that most reduce dictionary-attack success in this dataset.
+
+## Lessons learned
+
+- **Potfile caching**: hashcat skips hashes already recorded in its potfile,
+  so a second run can report 0 cracked. The `--demo` script disables the
+  potfile (`--potfile-disable`) to stay deterministic.
+- **Demo data must be safe**: the repo ships only MD5 hashes of weak demo
+  passwords in `examples/`, never real hashes or wordlists.
+- **Startup cost dominates on a Pi**: most of the ~4.4 s per demo run is
+  hashcat/OpenCL initialization, not MD5 computation.
+
 ## Performance on Raspberry Pi
 
 Measured with the safe demo (`./scripts/run_hashcat_fixed.sh --demo`), MD5 hashes (`-m 0`), dictionary attack (`-a 0`), 10 demo hashes and a 15-word demo wordlist.
