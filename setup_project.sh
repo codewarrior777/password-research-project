@@ -14,7 +14,6 @@ mkdir -p data scripts results reports ethical_docs wordlists presentation exampl
 
 # Set permissions
 echo "Setting script permissions..."
-chmod +x scripts/*.py 2>/dev/null || true
 chmod +x scripts/*.sh 2>/dev/null || true
 
 # Check Python
