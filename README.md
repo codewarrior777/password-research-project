@@ -30,13 +30,13 @@ password_research_project/
 
 ```mermaid
 flowchart LR
-    A[examples/passwords_demo.txt] --> B[MD5 hashing]
-    B --> C[examples/hashes_md5_demo.txt]
-    C --> D[run_hashcat_fixed.sh --demo]
-    E[examples/wordlist_demo.txt] --> D
-    D --> F[hashcat -m 0 -a 0]
-    F --> G[examples/hashcat_demo_output.txt]
-    G --> H[10/10 cracked]
+    A["examples/passwords_demo.txt"] --> B["MD5 hashing"]
+    B --> C["examples/hashes_md5_demo.txt"]
+    C --> D["run_hashcat_fixed.sh --demo"]
+    E["examples/wordlist_demo.txt"] --> D
+    D --> F["hashcat -m 0 -a 0"]
+    F --> G["examples/hashcat_demo_output.txt"]
+    G --> H["10/10 cracked"]
 ```
 
 The same pipeline runs against `data/` and `wordlists/` (not tracked) when `--demo` is omitted.
