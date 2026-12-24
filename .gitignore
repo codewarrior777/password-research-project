@@ -1,0 +1,26 @@
+# Environments and temporaries
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.save
+*.log
+
+# Working data (replaced by examples/)
+data/
+results/
+reports/
+wordlists/
+
+# Hashcat/john outputs
+*.potfile
+*.cap
+*.hc22000
+
+# Screenshots
+*.png
+*.jpg
+
+# Safe examples
+!examples/
+!examples/*.txt

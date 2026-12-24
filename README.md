@@ -1,0 +1,117 @@
+> ⚠️ **Educational and ethical use only.** This project is a password auditing lab for systems you own or have written authorization to test. Do not use it against third-party systems. See [`SECURITY.md`](SECURITY.md) and [`ethical_docs/research_ethics.md`](ethical_docs/research_ethics.md).
+
+# Password Research Project
+
+## Overview
+A comprehensive cybersecurity research project analyzing password strength, common patterns, and security best practices. This project is designed for educational purposes only.
+
+## Project Structure
+```
+password_research_project/
+├── data/              # Test data and generated files (not tracked)
+├── scripts/           # Python analysis and cracking scripts
+├── results/           # Analysis outputs (not tracked)
+├── reports/           # Formal research reports (not tracked)
+├── ethical_docs/      # Ethics documentation
+├── wordlists/         # Password dictionaries (not tracked)
+├── presentation/      # Presentation materials
+├── examples/          # Safe demo data (tracked)
+├── Makefile           # Common tasks
+└── setup_project.sh   # Environment setup
+```
+
+## Getting Started
+
+### Prerequisites
+- Python 3.x
+- Basic Linux command line knowledge
+- Ethical hacking mindset (for educational purposes)
+
+### Installation
+```bash
+# Navigate to project directory
+cd ~/password_research_project
+
+# Make scripts executable
+chmod +x scripts/*.py
+
+# Generate test data
+python3 scripts/generate_passwords.py
+
+# Analyze passwords
+python3 scripts/analyze_passwords.py
+
+# Create hashes for testing (educational only)
+python3 scripts/create_hashes.py
+```
+
+### Quick Commands
+```bash
+# Generate 800 test passwords
+python3 scripts/generate_passwords.py
+
+# Analyze password strength
+python3 scripts/analyze_passwords.py
+
+# Create MD5 hashes for testing
+python3 scripts/create_hashes.py
+```
+
+## Features
+
+### Password Generation
+- Synthetic password creation
+- Mix of common and random passwords
+- Various complexity levels
+- Metadata tracking
+
+### Password Analysis
+- Length distribution analysis
+- Character composition evaluation
+- Weak pattern detection
+- Strength scoring (0-6 scale)
+- Common password identification
+
+### Security Testing (Educational)
+- Hash generation (MD5 for learning)
+- Basic cracking simulations
+- Pattern recognition
+- Security recommendations
+
+## Ethical Considerations
+⚠️ **IMPORTANT**: This project is for EDUCATIONAL USE ONLY
+- No real user data is used
+- All testing in controlled environments
+- Compliance with ethical guidelines
+- Academic research purposes only
+
+## Security Recommendations
+Based on research findings:
+1. **Minimum 12 characters** for passwords
+2. **Mix character types** (upper, lower, numbers, symbols)
+3. **Avoid common patterns** (123, password, qwerty)
+4. **Use password managers** for unique passwords
+5. **Enable MFA** wherever possible
+6. **Regular updates** (every 90 days recommended)
+7. **No password reuse** across sites
+8. **Consider passphrases** instead of passwords
+
+## Output Examples
+The project generates:
+- Statistical analysis reports
+- Password strength visualizations
+- Security recommendations
+- Research documentation
+- Ethical compliance reports
+
+## Contributing
+This is an educational project. Contributions should maintain ethical standards and educational focus.
+
+## License
+Educational Use License - See ethical documentation for usage restrictions.
+
+## Disclaimer
+This tool is for educational and research purposes only. The authors are not responsible for any misuse of this tool. Always ensure you have proper authorization before testing any security measures.
+
+---
+*For educational use in cybersecurity courses*
