@@ -49,3 +49,7 @@ examples/.
 - Add bcrypt/Argon2 comparison to show how hashing cost changes results.
 - Add a mask attack variant for pattern-based passwords.
 - Add a small GitHub Actions workflow that runs the demo on every push.
+
+## Author
+
+**Gustavo G. Ramos** — 4th Year Senior, John Jay College.

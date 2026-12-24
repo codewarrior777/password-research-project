@@ -142,6 +142,10 @@ The project generates:
 ## Contributing
 This is an educational project. Contributions should maintain ethical standards and educational focus.
 
+## Author
+
+**Gustavo G. Ramos** — 4th Year Senior, John Jay College.
+
 ## License
 Educational Use License - See ethical documentation for usage restrictions.
 
