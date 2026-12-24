@@ -8,7 +8,7 @@ jobs:
   demo:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install hashcat
         run: sudo apt-get update && sudo apt-get install -y hashcat
       - name: Run demo
