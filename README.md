@@ -1,6 +1,7 @@
 > ⚠️ **Educational and ethical use only.** This project is a password auditing lab for systems you own or have written authorization to test. Do not use it against third-party systems. See [`SECURITY.md`](SECURITY.md) and [`ethical_docs/research_ethics.md`](ethical_docs/research_ethics.md).
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![demo-test](https://github.com/codewarrior777/password-research-project/actions/workflows/demo-test.yml/badge.svg)](https://github.com/codewarrior777/password-research-project/actions/workflows/demo-test.yml)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![hashcat 6.1.1](https://img.shields.io/badge/hashcat-6.1.1-orange.svg)](https://hashcat.net/hashcat/)
 [![Platform: Raspberry Pi](https://img.shields.io/badge/Platform-Raspberry%20Pi%204-c51a4a.svg)](https://www.raspberrypi.com/)
