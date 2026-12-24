@@ -1,5 +1,10 @@
 > ⚠️ **Educational and ethical use only.** This project is a password auditing lab for systems you own or have written authorization to test. Do not use it against third-party systems. See [`SECURITY.md`](SECURITY.md) and [`ethical_docs/research_ethics.md`](ethical_docs/research_ethics.md).
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
+[![hashcat 6.1.1](https://img.shields.io/badge/hashcat-6.1.1-orange.svg)](https://hashcat.net/hashcat/)
+[![Platform: Raspberry Pi](https://img.shields.io/badge/Platform-Raspberry%20Pi%204-c51a4a.svg)](https://www.raspberrypi.com/)
+
 # Password Research Project
 
 ## Overview
@@ -19,6 +24,21 @@ password_research_project/
 ├── Makefile           # Common tasks
 └── setup_project.sh   # Environment setup
 ```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[examples/passwords_demo.txt] --> B[MD5 hashing]
+    B --> C[examples/hashes_md5_demo.txt]
+    C --> D[run_hashcat_fixed.sh --demo]
+    E[examples/wordlist_demo.txt] --> D
+    D --> F[hashcat -m 0 -a 0]
+    F --> G[examples/hashcat_demo_output.txt]
+    G --> H[10/10 cracked]
+```
+
+The same pipeline runs against `data/` and `wordlists/` (not tracked) when `--demo` is omitted.
 
 ## Quick demo (safe, no real data)
 
