@@ -1,0 +1,21 @@
+name: demo-test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install hashcat
+        run: sudo apt-get update && sudo apt-get install -y hashcat
+      - name: Run demo
+        run: ./scripts/run_hashcat_fixed.sh --demo
+      - name: Check output
+        run: |
+          test -f examples/hashcat_demo_output.txt
+          lines=$(wc -l < examples/hashcat_demo_output.txt)
+          echo "cracked lines: $lines"
+          test "$lines" -eq 10
