@@ -24,3 +24,4 @@ wordlists/
 # Safe examples
 !examples/
 !examples/*.txt
+examples/hashcat_demo_output.txt

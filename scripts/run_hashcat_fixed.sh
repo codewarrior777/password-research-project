@@ -1,68 +1,77 @@
 #!/bin/bash
+# Educational password auditing lab - hashcat dictionary attack
+# Usage:
+#   ./run_hashcat_fixed.sh          # uses data/ and wordlists/ (your working files)
+#   ./run_hashcat_fixed.sh --demo   # uses examples/ demo data (safe, tracked in repo)
 
-echo "🔓 HASHCAT TEST - FIXED VERSION"
-echo "================================"
+set -euo pipefail
 
-# Ensure required files exist
-if [ ! -f "data/hashes_only.txt" ]; then
-    cut -d: -f1 data/hashes.txt > data/hashes_only.txt
-fi
+echo "HASHCAT TEST - EDUCATIONAL LAB"
+echo "=============================="
 
-WORDLIST="wordlists/basic_wordlist.txt"
-echo "Wordlist: $WORDLIST"
-echo "Hashes: data/hashes_only.txt"
-echo ""
-
-echo "Running hashcat..."
-echo "Command: hashcat -m 0 -a 0 data/hashes_only.txt $WORDLIST"
-echo ""
-
-# Run hashcat
-hashcat -m 0 -a 0 data/hashes_only.txt "$WORDLIST" --quiet -o results/hashcat_fixed.txt
-
-# Show results
-echo "========================================"
-echo "RESULTS:"
-
-if [ -f "results/hashcat_fixed.txt" ] && [ -s "results/hashcat_fixed.txt" ]; then
-    CRACKED_COUNT=$(wc -l < results/hashcat_fixed.txt)
-    TOTAL_HASHES=$(wc -l < data/hashes_only.txt)
-    
-    echo "✅ Cracked: $CRACKED_COUNT/$TOTAL_HASHES"
-    
-    # Calculate percentage
-    if [ "$TOTAL_HASHES" -gt 0 ]; then
-        PERCENT=$(echo "scale=1; $CRACKED_COUNT * 100 / $TOTAL_HASHES" | bc)
-        echo "📈 Success rate: ${PERCENT}%"
-    fi
-    
-    echo ""
-    echo "🔓 PASSWORDS FOUND:"
-    echo "---------------------------"
-    cut -d: -f2 results/hashcat_fixed.txt | nl -s ". "
-    
-    echo ""
-    echo "💡 EDUCATIONAL ANALYSIS:"
-    echo "These passwords are weak because:"
-    echo "1. They are in common dictionaries"
-    echo "2. They are short or predictable"
-    echo "3. They lack sufficient complexity"
-    
+if [ "${1:-}" = "--demo" ]; then
+    HASHES="examples/hashes_md5_demo.txt"
+    WORDLIST="examples/wordlist_demo.txt"
+    OUT="examples/hashcat_demo_output.txt"
+    MODE="demo"
 else
-    echo "❌ No passwords cracked"
-    echo ""
-    echo "💡 EDUCATIONAL ANALYSIS:"
-    echo "This could mean:"
-    echo "1. Passwords are sufficiently complex"
-    echo "2. The wordlist is too small"
-    echo "3. Passwords are not common"
+    HASHES="data/hashes_only.txt"
+    WORDLIST="wordlists/basic_wordlist.txt"
+    OUT="results/hashcat_fixed.txt"
+    MODE="working"
+    if [ ! -f "$HASHES" ] && [ -f "data/hashes.txt" ]; then
+        mkdir -p data
+        cut -d: -f1 data/hashes.txt > "$HASHES"
+    fi
 fi
 
-# Clean up
-hashcat --remove data/hashes_only.txt 2>/dev/null || true
+if [ ! -f "$HASHES" ]; then
+    echo "ERROR: hash file not found: $HASHES"
+    echo "Tip: run with --demo to use examples/hashes_md5_demo.txt"
+    exit 1
+fi
 
+if [ ! -f "$WORDLIST" ]; then
+    echo "ERROR: wordlist not found: $WORDLIST"
+    echo "Tip: run with --demo to use examples/wordlist_demo.txt"
+    exit 1
+fi
+
+mkdir -p "$(dirname "$OUT")"
+
+echo "Mode:     $MODE"
+echo "Hashes:   $HASHES"
+echo "Wordlist: $WORDLIST"
 echo ""
-echo "📁 Files:"
-echo "  - results/hashcat_fixed.txt: Full results"
-echo "  - data/hashes_only.txt: Hashes used"
-echo "================================"
+
+# For demo, hashes_md5_demo.txt is "hash: password"; strip to just hashes for hashcat
+if [ "$MODE" = "demo" ]; then
+    TMP_HASHES="$(mktemp)"
+    cut -d: -f1 "$HASHES" | tr -d ' ' > "$TMP_HASHES"
+    HASHES_IN="$TMP_HASHES"
+else
+    HASHES_IN="$HASHES"
+fi
+
+echo "Running: hashcat -m 0 -a 0 $HASHES_IN $WORDLIST --quiet -o $OUT"
+hashcat -m 0 -a 0 --potfile-disable "$HASHES_IN" "$WORDLIST" --quiet -o "$OUT" || true
+
+if [ -f "$OUT" ] && [ -s "$OUT" ]; then
+    CRACKED_COUNT=$(wc -l < "$OUT")
+    TOTAL_HASHES=$(wc -l < "$HASHES_IN")
+    echo ""
+    echo "Cracked: $CRACKED_COUNT/$TOTAL_HASHES"
+    if [ "$TOTAL_HASHES" -gt 0 ]; then
+        PERCENT=$(awk "BEGIN {printf \"%.1f\", $CRACKED_COUNT*100/$TOTAL_HASHES}")
+        echo "Success rate: ${PERCENT}%"
+    fi
+    echo ""
+    echo "Passwords found:"
+    cut -d: -f2 "$OUT"
+else
+    echo "No hashes cracked. Try the demo: ./run_hashcat_fixed.sh --demo"
+fi
+
+if [ "$MODE" = "demo" ] && [ -n "${TMP_HASHES:-}" ]; then
+    rm -f "$TMP_HASHES"
+fi

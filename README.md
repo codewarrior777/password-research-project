@@ -20,6 +20,20 @@ password_research_project/
 └── setup_project.sh   # Environment setup
 ```
 
+## Quick demo (safe, no real data)
+
+The repository ships with safe demo data in `examples/`. To run the cracker
+against it without touching anything real:
+
+    ./scripts/run_hashcat_fixed.sh --demo
+
+This cracks MD5 hashes of weak passwords like `123456` and `password`,
+listed in `examples/passwords_demo.txt`. It exists only to verify the
+pipeline works end-to-end.
+
+To run against your own working data (not tracked in git), place files in
+`data/` and `wordlists/` and run the script without `--demo`.
+
 ## Getting Started
 
 ### Prerequisites
