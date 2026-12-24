@@ -129,3 +129,23 @@ This tool is for educational and research purposes only. The authors are not res
 
 ---
 *For educational use in cybersecurity courses*
+
+## Performance on Raspberry Pi
+
+Measured with the safe demo (`./scripts/run_hashcat_fixed.sh --demo`), MD5 hashes (`-m 0`), dictionary attack (`-a 0`), 10 demo hashes and a 15-word demo wordlist.
+
+| Metric | Value |
+|---|---|
+| Hardware | Raspberry Pi 4 Model B Rev 1.5, 4 cores, 3.7 GiB RAM |
+| Tool | hashcat v6.1.1 |
+| Script run (3 trials) | 5.41 s / 4.56 s / 4.45 s |
+| hashcat only (3 trials) | 4.46 s / 4.43 s / 4.42 s |
+| Result | 10/10 cracked (100%) |
+| CPU temperature during runs | 49.1 °C → 50.1 °C |
+
+Notes:
+
+- Most of the time is hashcat startup and OpenCL initialization, not the actual MD5 computation. The demo set is tiny on purpose.
+- On a Pi 4, MD5 dictionary attacks are CPU-bound. For larger wordlists, expect throughput in the low millions of H/s range; measure with `hashcat -b -m 0` on your own unit if you need exact figures.
+- These numbers are only a sanity check that the pipeline works; they are not a benchmark of password-cracking performance on a Pi.
+
