@@ -26,7 +26,7 @@ password_research_project/
 └── setup_project.sh   # Environment setup
 ```
 
-## Architecture
+## 🏗️ Architecture & Attack Flow
 
 ```mermaid
 flowchart LR
