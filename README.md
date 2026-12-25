@@ -6,7 +6,7 @@
 [![hashcat 6.1.1](https://img.shields.io/badge/hashcat-6.1.1-orange.svg)](https://hashcat.net/hashcat/)
 [![Platform: Raspberry Pi](https://img.shields.io/badge/Platform-Raspberry%20Pi%204-c51a4a.svg)](https://www.raspberrypi.com/)
 
-# Password Research Project
+# 🍓 Raspberry Pi Hardware Password Cracker Research Project
 
 ## Overview
 A comprehensive cybersecurity research project analyzing password strength, common patterns, and security best practices. This project is designed for educational purposes only.
